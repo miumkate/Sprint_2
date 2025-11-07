@@ -6,6 +6,6 @@ public class Meat extends Food{
     }
 
     public double getCostWithDiscount(){
-        return amount*price;
+        return amount*price*((100-getDiscount())/100);
     }
 }

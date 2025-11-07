@@ -9,10 +9,14 @@ public class Apple extends Food{
     }
 
     @Override
-    public double getCostWithDiscount() {
+    public double getDiscount() {
         Discount discount = new Discount();
-        double disc = discount.getDiscount();
-        disc = (100-disc)/100;
+        return (100-discount.getDiscount())/100;
+    }
+
+    @Override
+    public double getCostWithDiscount() {
+        double disc = getDiscount();
         if (colour.equals(Colour.REDCOLOUR)){
             return amount*price*disc;
         } else {
